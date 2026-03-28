@@ -1,0 +1,13 @@
+@page
+@model RazorPagesZpracovaniPozadavku.Pages.SuccessModel
+@{
+    ViewData["Title"] = "Úspěch";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 text-success">Úspěšně odesláno!</h1>
+    <p class="lead">Zpráva s předmětem <strong>@Model.OdeslanyPredmet</strong> byla v pořádku zpracována serverem.</p>
+    <hr />
+    
+    <a asp-page="Index" class="btn btn-primary mt-3">Napsat další zprávu (GET Request na Index)</a>
+</div>

@@ -1,0 +1,48 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Zpracování požadavku";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Zpracování požadavku</h1>
+    <p>Ukázka Razor Pages, GET a POST požadavků, bindování dat a návratových metod.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">Napište nám zprávu</h5>
+                <hr />
+                
+                @if (Model.MaChybu)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        Chyba: Předmět a text zprávy jsou povinné!
+                    </div>
+                }
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="NovaZprava.Predmet" class="form-label">Předmět:</label>
+                        <!-- Ukázka bindování pro POST -->
+                        <input type="text" asp-for="NovaZprava.Predmet" class="form-control" placeholder="Zadejte předmět" />
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="NovaZprava.Text" class="form-label">Text zprávy:</label>
+                        <textarea asp-for="NovaZprava.Text" class="form-control" rows="4" placeholder="Vaše zpráva..."></textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Odeslat požadavkem POST</button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-muted text-center">
+                Tento formulář odesílá data pomocí HTTP POST.
+            </div>
+        </div>
+    </div>
+</div>
