@@ -1,41 +1,46 @@
 # Cvičení: Razor Pages – Zpracování požadavků
 
-## Popis
-Vytvoř webovou aplikaci v ASP.NET Core (Razor Pages), která demonstruje zpracování HTTP GET a POST požadavků, vázání dat z formuláře (Data Binding) a správné přesměrování po úspěšném odeslání dat (návrhový vzor PRG - Post-Redirect-Get).
-Aplikace bude obsahovat jednoduchý kontaktní formulář pro odeslání "zprávy".
+## Cíl
+Cílem tohoto cvičení je vytvořit funkční ASP.NET Core aplikaci (Razor Pages) pro odesílání zpráv. Procvičíte si práci s formuláři, vázání dat (binding), manuální validaci a implementaci návrhového vzoru **PRG (Post-Redirect-Get)**.
 
-## Datový model
-Vytvoř třídu `Zprava` ve složce `Models`:
-```csharp
-public class Zprava
-{
-    public string Predmet { get; set; } = string.Empty;
-    public string Text { get; set; } = string.Empty;
-}
-```
+---
 
-## Úkoly k vypracování (Stránky a Endpointy)
+## Zadání
 
-### 1. Úvodní stránka s formulářem (`Index.cshtml` a `Index.cshtml.cs`)
-- **Backend model stránky (`PageModel`):**
-  - Vytvoř vlastnost `NovaZprava` (typu `Zprava`) a atributem `[BindProperty]` ji propoj s formulářem odeslaným přes metodu POST.
-  - Vytvoř bool vlastnost (např. `MaChybu`) pro detekci chyb ve formuláři, defaultně na `false`.
-  - V metodě `OnGet()` předvyplň pole *Předmět* výchozí hodnotou (např. "Dotaz z Webu").
-- **Design formuláře (`HTML`):**
-  - Vytvoř formulář odesílající se metodou `POST`.
-  - Obsahuje `<input>` pro *Předmět* a `<textarea>` pro *Text*. K vygenerování name atributů z modelu použij `asp-for="NovaZprava.Predmet"` atd.
-  - Přidej na stránku varovnou chybovou hlášku (`class="alert alert-danger"`), kterou pomocí `@if` zobrazíš pouze v případě nedovyplněného formuláře (`MaChybu == true`).
-- **Zpracování odeslaných dat (`OnPost`):**
-  - Ošetři metodu pro POST požadavek.
-  - Vlož bezpečnostní podmínku manuální validace: pokud je *Předmět* nebo *Text* prázdný, nastav `MaChybu = true` a vrať znovu ten samý pohled (pomocí `return Page()`).
-  - Pokud data vyplněná jsou, využij návrhový vzor **PRG (Post-Redirect-Get)** na ochranu před dvojitým odesláním. Místo vykreslení stránky klienta přesměruj pomocí `return RedirectToPage(...)` na stránku `Success` a do parametrů předej odesílaný Předmět.
+### 1. Datový model
+Ve složce `Models` vytvořte třídu `Zprava`, která bude obsahovat:
+- Vlastnost pro **Předmět** zprávy.
+- Vlastnost pro **Text** zprávy.
+(Obě vlastnosti budou typu `string`).
 
-### 2. Stránka s oznámením o uložení (`Success.cshtml` a `Success.cshtml.cs`)
-- **Příjem a zobrazení dat:**
-  - V backend modelu přidej novou vlastnost `OdeslanyPredmet`. Přidej jí atribut `[BindProperty(SupportsGet = true)]`, ať umí číst URL (GET parametr zaslaný z hlavní stránky).
-  - V HTML kódu této stránky vypiš uživateli hezké oznámení, že "Zpráva s předmětem __{název předmětu}__ byla v pořádku zpracována."
-  - Doplň na stránku odkazové tlačítko (`<a asp-page="Index">`), po jehož kliknutí se uživatel dostane zpět na hlavní stránku s formulářem.
+### 2. Hlavní stránka s formulářem (`Index`)
+Na úvodní stránce implementujte formulář pro vytvoření nové zprávy:
+- **Backend (`IndexModel`):**
+  - Připravte vlastnost pro model zprávy a zajistěte její propojení s modelem stránky (binding).
+  - Vytvořte logiku pro detekci chyb (např. pomocí boolean proměnné).
+  - Metoda `OnGet` by měla předvyplnit pole *Předmět* výchozím textem.
+- **Frontend (HTML):**
+  - Formulář musí využívat metodu `POST`.
+  - Pro generování názvů ovládacích prvků použijte příslušné `asp-` tagy.
+  - Implementujte zobrazení chybového hlášení (např. pomocí Bootstrap alertu), které se vykreslí pouze v případě, že se odeslání nepovedlo kvůli chybějícím datům.
+- **Zpracování odeslání (`OnPost`):**
+  - Pokud je *Předmět* nebo *Text* prázdný, zůstaňte na stránce a zobrazte varovné hlášení.
+  - Pokud jsou data vyplněna, přesměrujte uživatele na stránku `Success` a předejte jí informaci o předmětu zprávy.
+  - **Důležité:** Implementujte vzor **PRG (Post-Redirect-Get)**, aby se předešlo duplicitnímu odeslání formuláře při obnovení stránky (F5).
 
-## Poznámky
-- Cílem příkladu je pochopit jak funguje Data Binding se vstupy. Uvědomte si rozdíl mezi vrácením IActionResultu přes `Page()` (uživatel chybně vyplnil dotazník, vracíme error obrazovku) a `RedirectToPage()` (po úspěšném uložení dotazníku přesuneme uživatele dál pro ochranu formuláře).
-- V normální produkční aplikaci byste místo ruční podmínky použili validaci přes *Data Annotations* (`[Required]`, `ModelState.IsValid`). To navazuje v dalších lekcích, proto to tu teď řešíme skrze prosté `if` a pomocnou bool proměnnou.
+### 3. Stránka s potvrzením (`Success`)
+Tato stránka slouží k potvrzení úspěšného zpracování:
+- Stránka musí umět přijmout informaci o odeslaném předmětu (např. z URL parametru) a zobrazit ji uživateli.
+- Příklad výpisu: *"Zpráva s předmětem {Předmět} byla v pořádku zpracována."*
+- Doplňte odkaz/tlačítko pro návrat na úvodní stránku s formulářem.
+
+---
+
+## Technické poznámky a tipy
+- Zaměřte se na rozdíl mezi metodami `Page()` (zůstává na aktuální adrese) a `RedirectToPage()` (přesměrování na jinou adresu).
+- Pro zobrazení předmětu na Success stránce využijte atribut, který umožňuje automaticky načíst data z URL (query string).
+- Pro toto cvičení nepoužívejte validaci pomocí *Data Annotations* (např. `[Required]`), vše ošetřete pomocí podmínek v kódu.
+
+---
+
+

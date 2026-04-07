@@ -16,29 +16,11 @@
                 <h5 class="card-title text-primary">Napište nám zprávu</h5>
                 <hr />
                 
-                @if (Model.MaChybu)
-                {
-                    <div class="alert alert-danger" role="alert">
-                        Chyba: Předmět a text zprávy jsou povinné!
-                    </div>
-                }
+                <!-- ZADÁNÍ: Zobrazte chybový alert, pokud je v modelu signalizována chyba -->
 
-                <form method="post">
-                    <div class="mb-3">
-                        <label asp-for="NovaZprava.Predmet" class="form-label">Předmět:</label>
-                        <!-- Ukázka bindování pro POST -->
-                        <input type="text" asp-for="NovaZprava.Predmet" class="form-control" placeholder="Zadejte předmět" />
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label asp-for="NovaZprava.Text" class="form-label">Text zprávy:</label>
-                        <textarea asp-for="NovaZprava.Text" class="form-control" rows="4" placeholder="Vaše zpráva..."></textarea>
-                    </div>
+                <!-- ZADÁNÍ: Vytvořte formulář typu POST s poli pro Předmět a Text -->
+                <p class="text-muted text-center italic">Zde vytvořte formulář...</p>
 
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-primary">Odeslat požadavkem POST</button>
-                    </div>
-                </form>
             </div>
             <div class="card-footer text-muted text-center">
                 Tento formulář odesílá data pomocí HTTP POST.

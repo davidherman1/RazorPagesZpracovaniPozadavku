@@ -1,0 +1,17 @@
+@page
+@model VzoroveReseni.Pages.SuccessModel
+@{
+    ViewData["Title"] = "Úspěch - Vzorové řešení";
+}
+
+<div class="text-center mt-5">
+    <div class="alert alert-success">
+        <h1 class="display-4">Zpráva odeslána!</h1>
+        <p class="lead">Vzor ukazuje, jak načíst data z URL (Query String).</p>
+    </div>
+    
+    <p>Odeslaný předmět: <strong>@Model.OdeslanyPredmet</strong></p>
+    <hr />
+    
+    <a asp-page="Index" class="btn btn-outline-primary mt-3">Zpět na vzorový formulář</a>
+</div>

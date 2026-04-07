@@ -5,12 +5,11 @@ namespace RazorPagesZpracovaniPozadavku.Pages;
 
 public class SuccessModel : PageModel
 {
-    // Slouží k načtení parametru z URL (?predmet=...)
-    [BindProperty(SupportsGet = true)]
-    public string OdeslanyPredmet { get; set; } = string.Empty;
+    // ZADÁNÍ: Přidejte property OdeslanyPredmet pro příjem URL parametru.
+    // ZADÁNÍ: Jaký atribut potřebujete pro automatické načtení z query stringu u GET požadavku?
 
     public void OnGet()
     {
-        // Při GET dotazu už máme uloženo BindProperty hodnotu parametru z URL.
+        
     }
 }
